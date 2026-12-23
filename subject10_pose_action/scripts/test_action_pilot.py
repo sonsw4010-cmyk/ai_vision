@@ -13,6 +13,7 @@
 """
 
 from pathlib import Path
+import os
 import sys
 import math
 import cv2
@@ -25,10 +26,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.feature_utils import normalize_by_shoulder_width
 
-# 분석할 동영상 (동연 님 키오스크 내려치기 정면 뷰)
-VIDEO_PATH = Path("/mnt/c/Users/user1/Desktop/모션/동연/20261116_142236.mp4")
+# 분석할 동영상 (환경변수 PILOT_VIDEO_PATH로 지정 가능)
+VIDEO_PATH = Path(os.getenv("PILOT_VIDEO_PATH", str(ROOT / "data" / "sample_action.mp4")))
 
-OUTPUT_DIR = Path("/home/user1/ai_vision/subject10_pose_action/reports/pilot_team3")
+OUTPUT_DIR = ROOT / "reports" / "pilot_team3"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 OUTPUT_VIDEO_PATH = OUTPUT_DIR / "kiosk_strike_segmented.mp4"
 

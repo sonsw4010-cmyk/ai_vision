@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 import pandas as pd
 
-ROOT = Path("/home/user1/ai_vision/subject10_pose_action")
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.sequence_utils import (

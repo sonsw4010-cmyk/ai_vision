@@ -5,7 +5,7 @@ import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, classification_report, f1_score
 
-ROOT = Path("/home/user1/ai_vision/subject10_pose_action")
+ROOT = Path(__file__).resolve().parents[1]
 
 CONFIG_PATH = ROOT / "configs" / "motion_capture.json"
 SEQ_DIR = ROOT / "data" / "motion_capture_sequences"

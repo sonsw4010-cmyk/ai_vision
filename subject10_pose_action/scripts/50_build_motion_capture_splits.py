@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import pandas as pd
 
-ROOT = Path("/home/user1/ai_vision/subject10_pose_action")
+ROOT = Path(__file__).resolve().parents[1]
 
 # 1. Write configs/motion_capture.json
 config = {
